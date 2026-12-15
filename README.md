@@ -82,9 +82,3 @@ Vite writes the build to `dist/`. Lazy-loading the protected routes reduced the 
 ## Deployment
 
 Use Vercel’s Vite preset and set the three environment variables. Use `npm ci` to install dependencies, `npm run build` to build, and `dist/` as the output directory. The rewrite in `vercel.json` supports direct links and refreshes.
-
-## Known Limitations
-
-- Staging analytics still miss the 2–5 second dashboard target. Some requests reach the 30-second timeout.
-- Staging gateway failures can interrupt site discovery after a refresh.
-- Staging has returned zero observations or empty records. Populated visitor records, period-wide gender distribution, visitor gender, and open-visit handling remain unverified.
