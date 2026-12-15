@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply min-w-72 bg-[#f4f6f7] font-sans text-slate-900 antialiased;
+  }
+
+  button:not(:disabled), select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0e8079;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .login-scene {
+    display: grid;
+    min-height: 100dvh;
+    align-items: center;
+    background-color: #182a2a;
+    background-image: linear-gradient(90deg, #111e1dc2, #101c1b7a), url('./assets/office-background.webp');
+    background-position: center;
+    background-size: cover;
+  }
+
+  .login-composition {
+    @apply mx-auto grid w-full max-w-[83rem] items-center justify-items-center gap-8 px-6 py-12 sm:px-12 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] min-[900px]:justify-items-start min-[900px]:gap-12 lg:px-20;
+  }
+
+  .teal-pattern {
+    background-color: #163635;
+    background-image:
+      repeating-linear-gradient(53deg, transparent 0 76px, #42958e22 77px 78px, transparent 79px 151px),
+      repeating-linear-gradient(126deg, transparent 0 109px, #6ba9a41f 110px 111px, transparent 112px 208px),
+      linear-gradient(150deg, #202a2b, #144b4a 65%, #105657);
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+
+  .form-field {
+    @apply min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-base text-slate-900 sm:text-sm;
+  }
+
+  .form-field[aria-invalid="true"] {
+    @apply border-red-700;
+  }
+
+  .field-error {
+    @apply mt-1.5 text-sm text-red-800;
+  }
+
+  .password-toggle {
+    @apply absolute inset-y-0 right-0 grid w-11 place-items-center rounded-md text-slate-600 hover:text-teal-800;
+  }
+
+  .primary-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#087a77] px-4 py-2 text-sm font-semibold text-white hover:bg-[#065f5c] disabled:cursor-wait disabled:opacity-75;
+  }
+
+  .secondary-button {
+    @apply rounded-md border border-slate-300 px-2.5 py-1.5 font-medium text-teal-800 hover:border-teal-700 hover:bg-teal-50;
+  }
+
+  .dashboard-shell {
+    @apply grid min-h-dvh md:grid-cols-[14rem_minmax(0,1fr)];
+    grid-template-rows: auto 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .dashboard-shell { grid-template-rows: 1fr; }
+  }
+
+  .dashboard-sidebar {
+    @apply flex flex-col text-white;
+  }
+
+  .dashboard-nav-link:hover,
+  .dashboard-nav-link[aria-current="page"] {
+    background-color: #ffffff26;
+  }
+
+  .dashboard-nav-link[aria-current="page"] {
+    box-shadow: inset 3px 0 #c4f3ee;
+  }
+
+  .dashboard-nav-link:focus-visible {
+    outline-color: #b7f9f0;
+  }
+
+  .page-heading {
+    @apply text-2xl font-semibold tracking-tight text-slate-900;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-20 focus:rounded focus:bg-white focus:px-4 focus:py-2;
+  }
+}
