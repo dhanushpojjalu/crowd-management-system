@@ -112,3 +112,10 @@ For reviewers without an authorized staging account, [download the standalone sy
 [![Frontend CI](https://github.com/dhanushpojjalu/crowd-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/dhanushpojjalu/crowd-management-system/actions/workflows/ci.yml)
 
 The GitHub Actions workflow installs the locked dependencies, checks lint, runs Vitest and builds the frontend using non-production configuration. It does not require access to the staging API.
+
+
+### Live synthetic preview
+
+[Open the credential-free interactive preview](https://dhanushpojjalu.github.io/crowd-management-system/). The screenshot below shows the separate synthetic demo, not the protected production dashboard.
+
+![Synthetic crowd dashboard showing fictional occupancy, footfall, sample alerts and entries](docs/crowd-preview-1797923530151.jpg)
