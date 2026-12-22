@@ -82,3 +82,22 @@ Vite writes the build to `dist/`. Lazy-loading the protected routes reduced the 
 ## Deployment
 
 Use Vercel’s Vite preset and set the three environment variables. Use `npm ci` to install dependencies, `npm run build` to build, and `dist/` as the output directory. The rewrite in `vercel.json` supports direct links and refreshes.
+
+
+## High-Level Architecture
+
+```mermaid
+flowchart TD
+    U[User] --> R[React dashboard]
+    R --> S[Session and site context]
+    R --> Q[TanStack Query cache]
+    Q --> A[Axios REST client]
+    S --> A
+    A --> API[External analytics API]
+    SOCKET[External Socket.IO server] --> L[Live event handler]
+    L --> R
+    Q --> R
+    R --> C[Recharts visualizations and visitor table]
+```
+
+REST requests carry the session JWT, selected site and date filters. The dashboard caches analytics and visitor records, while the socket handles live occupancy and alerts independently. The backend and socket service are external dependencies, rather than services included in this frontend repository.
