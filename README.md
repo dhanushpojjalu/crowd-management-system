@@ -101,3 +101,14 @@ flowchart TD
 ```
 
 REST requests carry the session JWT, selected site and date filters. The dashboard caches analytics and visitor records, while the socket handles live occupancy and alerts independently. The backend and socket service are external dependencies, rather than services included in this frontend repository.
+
+
+## Credential-free demonstration
+
+For reviewers without an authorized staging account, [download the standalone synthetic preview](docs/index.html), then open the HTML file in a browser. Choose a fictional site and sample day to explore occupancy, footfall, dwell time, example alerts and visitor records. This separate preview uses generated sample data only, makes no API requests and does not bypass the protected application.
+
+## Continuous integration
+
+[![Frontend CI](https://github.com/dhanushpojjalu/crowd-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/dhanushpojjalu/crowd-management-system/actions/workflows/ci.yml)
+
+The GitHub Actions workflow installs the locked dependencies, checks lint, runs Vitest and builds the frontend using non-production configuration. It does not require access to the staging API.
